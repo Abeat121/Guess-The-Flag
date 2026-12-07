@@ -23,7 +23,14 @@ levels = {
         "Mozambique": "🇲🇿"
   },
 }
-  
+
+aliases = {
+  "United States": {"united states", "usa", "u.s.", "u.s.a", "america"},
+}
+
+def is_correct_guess(guess, country):
+  valid_answers = aliases.get(country, {country.lower()})
+  return guess.strip().lower() in valid_answers
 def play_game():
   choice = ""
   while choice not in levels:
@@ -40,12 +47,12 @@ def play_game():
   for country, flag in flag_list:
     print(f"flag: {flag}")
     start_time = time.time()
-    guess = input("Which country is this flag?").strip().lower()
+    guess = input("Which country is this flag? ").strip().lower()
     time_taken = time.time() - start_time
 
     if time_taken > time_limit:
       print(f"Too slow! ({time_taken:.1f}s) The answer was {country}")
-    elif guess == country.lower():
+    elif is_correct_guess(guess, country):
       score += 1
       print(f"Correct! ({time_taken:.1f}s)")
     else:
