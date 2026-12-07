@@ -12,7 +12,7 @@ levels = {
       "South Korea": "🇰🇷",
       "Sweden": "🇸🇪",
       "Argentina": "🇦🇷",
-      "Nigera": "🇳🇬",
+      "Nigeria": "🇳🇬",
       "Thailand": "🇹🇭",
   },
     "hard": {
@@ -25,33 +25,32 @@ levels = {
 }
   
 def play_game():
-choice = ""
-while choice not in levels:
-  choice = input("Please choose a level between (easy, medium, hard): ").strip().lower()
+  choice = ""
+  while choice not in levels:
+    choice = input("Please choose a level between (easy, medium, hard): ").strip().lower()
 
-flag_list = list(levels[choice].items())
-random.shuffle(flag_list)
+  flag_list = list(levels[choice].items())
+  random.shuffle(flag_list)
 
-score = 0 
-time_limit = 10
+  score = 0 
+  time_limit = 10
 
-print("Starting {choice} mode! you have {time_limit}s per flag. Good Luck!!!") 
+  print(f"Starting {choice} mode! you have {time_limit}s per flag. Good Luck!!!") 
 
-for country in flag:
-  print("flag: {flag}")
-  start_time = time.time()
-  guess = input("Which country is this flag?").strip().lower()
-  time_taken = time.time() - start_time
+  for country, flag in flag_list:
+    print(f"flag: {flag}")
+    start_time = time.time()
+    guess = input("Which country is this flag?").strip().lower()
+    time_taken = time.time() - start_time
 
-  if time_taken > time_limit:
-    print("Too slow! ({time_taken:.1}s) The answer was {country}")
-  elif guess == country.lower():
-    print("Correct! ({time_taken.1}s)")
-  else:
-    print("Not quite. The answer was {country}.")
+    if time_taken > time_limit:
+      print(f"Too slow! ({time_taken:.1f}s) The answer was {country}")
+    elif guess == country.lower():
+      score += 1
+      print(f"Correct! ({time_taken:.1f}s)")
+    else:
+      print(f"Not quite. The answer was {country}.")
 
-print("Final Score: {score}/{len(flag_list)}")
+  print(f"Final Score: {score}/{len(flag_list)}")
 
-
-
-
+play_game()
